@@ -24,7 +24,7 @@ export default function Titulo() {
         <nav className="bg-green-700 border-green-800 shadow-lg">
             <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
                 <Link to="/" className="flex items-center space-x-3 rtl:space-x-reverse">
-                    <img src="/logo-connectagro.png" className="h-12" alt="ConnectAgro" />
+                    <img src="/logo.png" className="h-12" alt="ConnectAgro" />
                     <span className="self-center text-2xl font-semibold whitespace-nowrap text-white">
                         ConnectAgro
                     </span>

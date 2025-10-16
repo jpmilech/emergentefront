@@ -4,7 +4,7 @@ import { VictoryPie, VictoryLabel, VictoryTheme } from "victory";
 
 const apiUrl = import.meta.env.VITE_API_URL
 
-type graficoMarcaType = {
+type graficoCategoriaType = {
   marca: string
   num: number
 }
@@ -21,7 +21,7 @@ type geralDadosType = {
 }
 
 export default function AdminDashboard() {
-  const [EmbarcacoesMarca, setEmbarcacoesMarca] = useState<graficoMarcaType[]>([])
+  const [ProdutosCategoria, setProdutosCategoria] = useState<graficoCategoriaType[]>([])
   const [clientesCidade, setClientesCidade] = useState<graficoClienteType[]>([])
   const [dados, setDados] = useState<geralDadosType>({} as geralDadosType)
 
@@ -33,12 +33,12 @@ export default function AdminDashboard() {
     }
     getDadosGerais()
 
-    async function getDadosGraficoMarca() {
-      const response = await fetch(`${apiUrl}/dashboard/EmbarcacoesMarca`)
+    async function getDadosGraficoCategoria() {
+      const response = await fetch(`${apiUrl}/dashboard/ProdutosCategoria`)
       const dados = await response.json()
-      setEmbarcacoesMarca(dados)
+      setProdutosCategoria(dados)
     }
-    getDadosGraficoMarca()
+    getDadosGraficoCategoria()
 
     async function getDadosGraficoCliente() {
       const response = await fetch(`${apiUrl}/dashboard/clientesCidade`)
@@ -49,7 +49,7 @@ export default function AdminDashboard() {
 
   }, [])
 
-  const listaEmbarcacoesMarca = EmbarcacoesMarca.map(item => (
+  const listaEmbarcacoesMarca = ProdutosCategoria.map(item => (
     { x: item.marca, y: item.num }
   ))
 
@@ -70,7 +70,7 @@ export default function AdminDashboard() {
         <div className="border-red-600 border rounded p-6 w-1/3 me-3">
           <span className="bg-red-100 text-red-800 text-xl text-center font-bold mx-auto block px-2.5 py-5 rounded dark:bg-red-900 dark:text-red-300">
             {dados.Embarcacoes}</span>
-          <p className="font-bold mt-2 text-center">Nº Embarcacoes</p>
+          <p className="font-bold mt-2 text-center">Nº Produtos</p>
         </div>
         <div className="border-green-600 border rounded p-6 w-1/3">
           <span className="bg-green-100 text-green-800 text-xl text-center font-bold mx-auto block px-2.5 py-5 rounded dark:bg-green-900 dark:text-green-300">
@@ -108,7 +108,7 @@ export default function AdminDashboard() {
             }}
             x={200}
             y={200}
-            text={["Veículos", "por Marca"]}
+            text={["Produtos", "por Categoria"]}
           />
         </svg>
 

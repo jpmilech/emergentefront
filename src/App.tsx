@@ -3,6 +3,7 @@ import { InputPesquisa } from "./components/InputPesquisa";
 import type { ProdutoType } from "./utils/ProdutoType";
 import { useEffect, useState } from "react";
 
+
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function App() {
